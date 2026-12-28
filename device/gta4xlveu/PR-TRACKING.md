@@ -68,7 +68,7 @@ only where the author/owner signs off. Run `tools/kernel-pr-check --build`.
 
 | ID | Topic | Rough contents | Status | Depends on |
 | --- | --- | --- | --- | --- |
-| K1 | SC7180/SM7125 platform plumbing | `pd-mapper` CDSP domain + SM7125, `tzmem` SM7125 disable, `qcom-wled` irq fix, `hci_qca` memdump/keep-awake fix + `swctrl-gpios` binding, `gpi` DMA fix, `qrtr` HELLO ordering | pushed as `gta4xlveu-k1-platform` (8 commits) | none. `kernel-pr-check`: needs author/owner `Signed-off-by` on 4 commits and a trailing-whitespace fix in the `qcom-wled` patch |
+| K1 | SC7180/SM7125 platform plumbing | `pd-mapper` CDSP domain + SM7125, `tzmem` SM7125 disable, `qcom-wled` irq fix, `hci_qca` memdump/keep-awake fix + `swctrl-gpios` binding, `gpi` DMA fix, `qrtr` HELLO ordering | pushed as `gta4xlveu-k1-platform` (8 commits, head `aef68d41e`) | none. `kernel-pr-check`: checkpatch and policy pass; needs author/owner `Signed-off-by` on 5 commits |
 | K2 | A618 GPU | speedbin `0x9f`, ZAP firmware name, `hwcg`, `sc7180` GPU speed bin | pushed as `gta4xlveu-k2-gpu` (4 commits) | none. `kernel-pr-check` passes policy, sign-offs and checkpatch (only missing-description warnings); `--build` check pending |
 | K3 | Display | BOE TV104WUM + DCS backlight in `panel-himax-hx83102`, `isl98608` regulator (board DT changes are in K8) | pushed as `gta4xlveu-k3-display` (2 commits) | none. `kernel-pr-check` passes sign-offs, checkpatch and policy |
 | K4 | Touch + S Pen | himax SPI transport / `hx83102e`, Samsung 80-byte report fix + binding, Wacom W9021 support + binding (board DT in K8) | pushed as `gta4xlveu-k4-touch-spen` (3 commits) | K3. `kernel-pr-check`: needs owner `Signed-off-by` on 2 later commits; checkpatch/policy pass |
@@ -86,6 +86,39 @@ pending). K1 needs author/owner sign-off and a trailing-whitespace fix; K2
 passes policy and only has commit-description warnings. K3 passes; K4-K8 need
 the owner's human `Signed-off-by` on the commits not already signed by their
 authors.
+
+## Sign-offs to collect
+
+`AGENTS.md` forbids an AI agent from adding `Signed-off-by`; each line must be
+added by the named human. Commits whose author is `Nikhil Suvarna
+<nikhil_suvarna@outlook.com>` need the owner's signature; the others need the
+listed author (or the author can confirm a sign-off line already present under
+another address). Run from a clean worktree of `linux-omamobile`:
+
+```sh
+# add the owner's sign-off to commits the owner authored (or as submitter)
+git switch <branch>
+git rebase --signoff 7ac3b99b3
+# then check and force-push with lease:
+tools/kernel-pr-check -C ../linux-omamobile origin/omamobile HEAD   # run from omamobile/
+git push --force-with-lease origin <branch>
+```
+
+| Branch | Author missing a matching `Signed-off-by` | Commits |
+| --- | --- | --- |
+| `gta4xlveu-k1-platform` | Joel Selvaraj (qcom-wled), Vitalii Skorkin (pd-mapper: has sign-off under another address; align with author), Nikhil Suvarna (gpi, qrtr, wcn3990 binding) | 5 |
+| `gta4xlveu-k2-gpu` | none (all signed by authors) | 0 |
+| `gta4xlveu-k3-display` | none (all signed by authors) | 0 |
+| `gta4xlveu-k4-touch-spen` | Nikhil Suvarna (himax report fix, Wacom W9021) | 2 |
+| `gta4xlveu-k5-audio` | Viktor Zaritskyi (two SM8250 MI2S commits), Nikhil Suvarna (tas2562 deferral, sc7180 sound node names, lpass/CDSP bindings) | 5 |
+| `gta4xlveu-k6-camera` | Nikhil Suvarna (camcc reset, GC5035, camera bindings, CAMSS SC7180) | 4 |
+| `gta4xlveu-k7-battery-charger` | map220v (SM5714 driver), Nikhil Suvarna (charger read-only/gauge, adc5 thermistor) | 3 |
+| `gta4xlveu-k8-board-dts` | map220v (SM7125/a52q/a72q DTS), Viktor Zaritskyi (gta4xlve base DTS), Nikhil Suvarna (board bring-up state, S Pen + camera nodes) | 4 |
+
+Suggested message to send an author for a commit they wrote in the
+`gta4xlve-pmos` series (Viktor Zaritskyi, map220v, Joel Selvaraj, Vitalii
+Skorkin): ask them to reply on the PR with `Signed-off-by: Name <email>` for the
+named commit subject, or to push that sign-off to the branch.
 
 ## What to build next / what not to build yet
 
@@ -106,11 +139,13 @@ authors.
   `gta4xlveu-k1-platform`, `gta4xlveu-k2-gpu`, `gta4xlveu-k3-display`,
   `gta4xlveu-k4-touch-spen`, `gta4xlveu-k5-audio`, `gta4xlveu-k6-camera`,
   `gta4xlveu-k7-battery-charger`, `gta4xlveu-k8-board-dts`.
+- [x] Fix the `qcom-wled` trailing whitespace on
+  `gta4xlveu-k1-platform`; checkpatch and policy now pass on K1.
 - [ ] Obtain the human `Signed-off-by` lines on K1, K4-K8 (and the owner's
-  sign-off where the original authors cannot provide it), fix the `qcom-wled`
-  trailing whitespace, then open upstream PRs in dependency order: K1, K2,
-  K3, K6/K4, K5, K7, and K8 last (K1-K8 merge cleanly in order into the same
-  tree as `gta4xlveu-bringup`).
+  sign-off where the original authors cannot provide it); see the sign-off
+  table above. Then open upstream PRs in dependency order: K1, K2, K3, K6/K4,
+  K5, K7, and K8 last (K1-K8 merge cleanly in order into the same tree as
+  `gta4xlveu-bringup`).
 - [ ] Run `tools/kernel-pr-check --build` per topic branch once the sign-offs
   are in (the combined `gta4xlveu-bringup` tree already builds cleanly).
 - [x] Make `SND_SOC_SM8250` built in: disable `SND_SOC_QDSP6_USB` so
