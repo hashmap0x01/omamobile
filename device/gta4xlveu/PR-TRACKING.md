@@ -68,22 +68,24 @@ only where the author/owner signs off. Run `tools/kernel-pr-check --build`.
 
 | ID | Topic | Rough contents | Status | Depends on |
 | --- | --- | --- | --- | --- |
-| K1 | SC7180/SM7125 platform plumbing | `pd-mapper` CDSP domain + SM7125, `tzmem` SM7125 disable, `qcom-wled` irq fix, `hci_qca` memdump/keep-awake fix, `gpi` DMA fix, `qrtr` HELLO ordering | pushed as `gta4xlveu-k1-platform` (7 commits) | none. `kernel-pr-check`: needs author/owner `Signed-off-by` on 4 commits and a trailing-whitespace fix in the `qcom-wled` patch |
+| K1 | SC7180/SM7125 platform plumbing | `pd-mapper` CDSP domain + SM7125, `tzmem` SM7125 disable, `qcom-wled` irq fix, `hci_qca` memdump/keep-awake fix + `swctrl-gpios` binding, `gpi` DMA fix, `qrtr` HELLO ordering | pushed as `gta4xlveu-k1-platform` (8 commits) | none. `kernel-pr-check`: needs author/owner `Signed-off-by` on 4 commits and a trailing-whitespace fix in the `qcom-wled` patch |
 | K2 | A618 GPU | speedbin `0x9f`, ZAP firmware name, `hwcg`, `sc7180` GPU speed bin | pushed as `gta4xlveu-k2-gpu` (4 commits) | none. `kernel-pr-check` passes policy, sign-offs and checkpatch (only missing-description warnings); `--build` check pending |
 | K3 | Display | BOE TV104WUM + DCS backlight in `panel-himax-hx83102`, `isl98608` regulator (board DT changes are in K8) | pushed as `gta4xlveu-k3-display` (2 commits) | none. `kernel-pr-check` passes sign-offs, checkpatch and policy |
 | K4 | Touch + S Pen | himax SPI transport / `hx83102e`, Samsung 80-byte report fix + binding, Wacom W9021 support + binding (board DT in K8) | pushed as `gta4xlveu-k4-touch-spen` (3 commits) | K3. `kernel-pr-check`: needs owner `Signed-off-by` on 2 later commits; checkpatch/policy pass |
-| K5 | Audio | `sc7180` CDSP/GPI/ADSP/sound nodes, `sm8250` MI2S clock/frame-layout fixes, `tas2562` shutdown GPIO deferral + binding, SC7180 LPASS pinctrl/CDSP PAS bindings | pushed as `gta4xlveu-k5-audio` (10 commits) | K1. `kernel-pr-check`: owner `Signed-off-by` on 5 commits; checkpatch/policy pass |
+| K5 | Audio | `sc7180` CDSP/GPI/ADSP/sound nodes, `sm8250` MI2S clock/frame-layout fixes, `tas2562` shutdown GPIO deferral + binding, SC7180 LPASS pinctrl/CDSP PAS bindings | pushed as `gta4xlveu-k5-audio` (9 commits) | K1. `kernel-pr-check`: owner `Signed-off-by` on 5 commits; checkpatch/policy pass |
 | K6 | Front camera | CAMSS SC7180/SM7125, `camcc-sc7180` CAMNOC reset, `gc5035` sensor driver + bindings, camera DT in K8 | pushed as `gta4xlveu-k6-camera` (4 commits) | K1, K3. `kernel-pr-check`: owner `Signed-off-by` on 4 commits; bindings validated with `dt-validate`; checkpatch/policy pass |
 | K7 | Battery and charger telemetry | SM5714 fuel gauge/charger driver, read-only diagnostic profile, ADC thermistor channel + binding, units/capacity fix (board battery DT in K8) | pushed as `gta4xlveu-k7-battery-charger` (4 commits) | K1. `kernel-pr-check`: owner `Signed-off-by` on 3 commits; **charging policy not included** |
-| K8 | SM7125 Samsung board DTS | `sm7125-samsung-common.dtsi`, `gta4xlve.dts` (incl. S Pen, camera, battery, panel/USB tweaks), `sc7180.dtsi` hunks, a52q/a72q DTS, qcom board binding | pushed as `gta4xlveu-k8-board-dts` (7 commits) | K1-K7. `kernel-pr-check`: owner `Signed-off-by` on 4 commits; rebase onto the merged K1-K7 series before opening a PR (it is cut from the base and overlaps K5's `sc7180.dtsi` hunks) |
+| K8 | SM7125 Samsung board DTS | `sm7125-samsung-common.dtsi`, `gta4xlve.dts` (incl. S Pen, camera, battery, panel/USB tweaks), a52q/a72q DTS, qcom board binding | pushed as `gta4xlveu-k8-board-dts` (7 commits) | K1-K7. `kernel-pr-check`: owner `Signed-off-by` on 4 commits. The SC7180/SC7180 `sc7180.dtsi` hunks stay in K2/K5 so this branch merges cleanly after them |
 
 No upstream PR is open yet. The fork branches are public for early review and
 for picking up the work elsewhere. Every branch is cut from the same base
-(`7ac3b99b3`), so `gta4xlveu-bringup` remains the combined, build-tested tree;
-per-branch `--build` checks are pending. K1 needs author/owner sign-off and a
-trailing-whitespace fix; K2 passes policy and only has commit-description
-warnings. K3 passes; K4-K8 need the owner's human `Signed-off-by` on the commits
-not already signed by their authors.
+(`7ac3b99b3`), and a merge simulation of K1-K8 in order showed zero conflicts
+and a resulting tree identical to the build-tested `gta4xlveu-bringup` tree
+(`tools/kernel-pr-check` recorded per branch; per-branch `--build` checks are
+pending). K1 needs author/owner sign-off and a trailing-whitespace fix; K2
+passes policy and only has commit-description warnings. K3 passes; K4-K8 need
+the owner's human `Signed-off-by` on the commits not already signed by their
+authors.
 
 ## What to build next / what not to build yet
 
@@ -107,7 +109,8 @@ not already signed by their authors.
 - [ ] Obtain the human `Signed-off-by` lines on K1, K4-K8 (and the owner's
   sign-off where the original authors cannot provide it), fix the `qcom-wled`
   trailing whitespace, then open upstream PRs in dependency order: K1, K2,
-  K3, K6/K4, K5, K7, and K8 last (rebased on the merged series).
+  K3, K6/K4, K5, K7, and K8 last (K1-K8 merge cleanly in order into the same
+  tree as `gta4xlveu-bringup`).
 - [ ] Run `tools/kernel-pr-check --build` per topic branch once the sign-offs
   are in (the combined `gta4xlveu-bringup` tree already builds cleanly).
 - [x] Make `SND_SOC_SM8250` built in: disable `SND_SOC_QDSP6_USB` so
