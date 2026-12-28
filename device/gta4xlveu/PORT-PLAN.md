@@ -47,7 +47,7 @@ sequence still has to be confirmed step by step for the §3.1 entry.
 | M3 | Display, GPU, touch, shell | Passed on the outside kernel |
 | M4 | Wi-Fi, Bluetooth, speakers, microphone, S Pen, front camera | Passed on the outside kernel, with the gaps in the notes |
 | M5 | Board device tree and fixes in linux-omamobile | Not started. The authors of the inherited patches must be credited and their sign-offs obtained |
-| M6 | `omamobile-device-gta4xlveu` package | Exists outside this repository; to be proposed after M5 |
+| M6 | `omamobile-device-gta4xlveu` package | In the repository (`packages/omamobile-device-gta4xlveu`, added 2026-12-27); to be proposed after M5 |
 | M7 | §3.1 entry, shared guard, install path | Not started |
 | M8 | Charging policy, suspend, headset jack, rear camera, sensors | Not started or in progress; none works yet |
 
