@@ -45,6 +45,27 @@ On the laptop the kernel worktree is `linux-omamobile` checked out at
 | M7 §3.1 entry, shared guard, install path | **blocked** | see below |
 | M8 charging, suspend, headset, rear camera, sensors | not started | see below |
 
+## Cross-check (2026-12-28)
+
+- Main-repo branch rebased onto `upstream/main` (`076dd8cf`), package suites
+  (`tests/packages omamobile-device-gta4xlveu`) and `tools/pr-check` pass;
+  PR [#1720](https://github.com/omamobile/omamobile/pull/1720) is a draft and
+  mergeable. It touches no `AGENTS.md`/`CONTRIBUTING.md` files.
+- Open PR [#1725](https://github.com/omamobile/omamobile/pull/1725) overlaps
+  only in `NOTES.md`/`PORT-PLAN.md` status lines; no changes are duplicated and
+  this branch will be rebased/reconciled after #1725 lands.
+- Kernel PR #502-#507 titles and bodies were filled in with their contents,
+  dependencies, tested evidence and sign-off status; #500/#501 already had
+  them.
+- No duplicate commits across K1-K8; the only shared file is
+  `arch/arm64/boot/dts/qcom/sc7180.dtsi` (K2 GPU OPP vs K5 audio nodes,
+  different hunks). Merge simulation of K1-K8 in order is conflict-free and
+  produces a tree identical to `gta4xlveu-bringup`.
+- `tools/pr-check` passes for the main-repo branch; `kernel-pr-check` passes
+  policy/checkpatch for every topic branch. Missing matching author/owner
+  `Signed-off-by` lines remain on the open PRs listed above and are the only
+  rule blockers left.
+
 ## Hardware use policy (2026-12-28)
 
 The owner's daily-driver tablet stays on stock Samsung Android (bootloader
