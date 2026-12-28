@@ -40,7 +40,7 @@ On the laptop the kernel worktree is `linux-omamobile` checked out at
 | M2 root on `userdata` | done with tablet's own guard | shared guard not ported |
 | M3 display, GPU, touch, shell | done on out-of-tree kernel | re-check on the in-tree kernel |
 | M4 Wi-Fi, Bluetooth, speakers, mic, S Pen, front camera | done on out-of-tree kernel | S Pen and front camera move into the board DTS (this change) |
-| M5 board DTS and drivers in `linux-omamobile` | **builds and pushed, PR split pending** | 30 commits on `gta4xlveu-bringup` (25 board patches, 16 fixes, 4 S Pen/camera commits); kernel 7.3.0-rc6-omamobile-push1-gdc2ad16b5 built cleanly; no upstream PR yet |
+| M5 board DTS and drivers in `linux-omamobile` | **builds and pushed, PR split started** | 30 commits on `gta4xlveu-bringup` (head `592ebb44a`): 25 board patches, 16 fixes, 4 S Pen/camera commits. Topic branches `gta4xlveu-k1-platform` and `gta4xlveu-k2-gpu` pushed. No upstream PR yet |
 | M6 `omamobile-device-gta4xlveu` package | built, pushed on branch | `0.2.11-1` built and signed locally; not proposed upstream until M5 lands |
 | M7 §3.1 entry, shared guard, install path | **blocked** | see below |
 | M8 charging, suspend, headset, rear camera, sensors | not started | see below |
@@ -68,8 +68,8 @@ only where the author/owner signs off. Run `tools/kernel-pr-check --build`.
 
 | ID | Topic | Rough contents | Status | Depends on |
 | --- | --- | --- | --- | --- |
-| K1 | SC7180/SM7125 platform plumbing | `pd-mapper` CDSP domain + SM7125, `tzmem` SM7125 disable, `qcom-wled` irq fix, `qcom-spmi-adc5` thermistor channel, `hci_qca` memdump/keep-awake fix, `gpi` DMA fix, `qrtr` HELLO ordering | pushed, needs split | none |
-| K2 | A618 GPU | speedbin `0x9f`, ZAP firmware name, `hwcg`, `sc7180` GPU speed bin | pushed, needs split | none |
+| K1 | SC7180/SM7125 platform plumbing | `pd-mapper` CDSP domain + SM7125, `tzmem` SM7125 disable, `qcom-wled` irq fix, `hci_qca` memdump/keep-awake fix, `gpi` DMA fix, `qrtr` HELLO ordering | pushed as `gta4xlveu-k1-platform` (7 commits) | none. `kernel-pr-check`: needs author/owner `Signed-off-by` on 4 commits and a trailing-whitespace fix in the `qcom-wled` patch |
+| K2 | A618 GPU | speedbin `0x9f`, ZAP firmware name, `hwcg`, `sc7180` GPU speed bin | pushed as `gta4xlveu-k2-gpu` (4 commits) | none. `kernel-pr-check` passes policy, sign-offs and checkpatch (only missing-description warnings); `--build` check pending |
 | K3 | Display | BOE TV104WUM + DCS backlight in `panel-himax-hx83102`, `isl98608` regulator, panel reset/supply deletion and MDSS core reset for gta4xlve | pushed, needs split | K1 where the panel depends on DT nodes |
 | K4 | Touch + S Pen | himax SPI transport / `hx83102e`, Samsung 80-byte report fix, Wacom W9021 support, touch and S Pen DT nodes | pushed on integration branch, needs split | K3 |
 | K5 | Audio | `sc7180` CDSP/GPI/sound nodes, `sm8250` MI2S clock/frame-layout fix, `tas2562` shutdown GPIO deferral, WCD938X | pushed, needs split | K1 |
@@ -88,18 +88,22 @@ for picking up the work elsewhere.
   `sm7125-samsung-gta4xlve.dtb` rebuilt cleanly and `CONFIG_VIDEO_GC5035`,
   `CONFIG_I2C_QCOM_CCI`, `CONFIG_VIDEO_QCOM_CAMSS`, `CONFIG_DRM_PANEL_HIMAX_HX83102`
   and `CONFIG_SND_SOC_WCD938X` are built in.
-- [ ] Run `dtbs_check`/`dt-validate` for `sm7125-samsung-gta4xlve.dtb` (the
-  container has no `dt-schema`; install it or run on a host with it). The new
-  `galaxycore,gc5035` and `qcom,sc7180-camss` bindings have not been validated.
+- [x] Run `dt-validate` on `sm7125-samsung-gta4xlve.dtb` against the new
+  `galaxycore,gc5035` and `qcom,sc7180-camss` bindings: zero errors. The
+  GC5035 example binding compiles and validates. (`dt_binding_check` was run
+  with a local `dtschema` venv; the container has no `dt-schema`.)
 - [x] Commit the S Pen/camera/binding/CAMNOC additions to `linux-omamobile` on
-  `gta4xlveu-bringup` and push (`dc2ad16b5`, 30 commits total).
+  `gta4xlveu-bringup` and push (`592ebb44a`, 30 commits total).
 - [x] Commit this tracker and the plan status to `gta4xlveu-device-package` and push.
-- [ ] Split the kernel branch into K1-K8 topic branches; start upstream PRs with
-  the independent cleanups (K1, K2) first. `tools/kernel-pr-check` will report the
-  expected missing human `Signed-off-by` on the aggregated fix commit until the
-  owner signs each topic commit.
-- [ ] Make `SND_SOC_SM8250` built in (it is still `m`; check which dependency is
-  still a module) if sound is wanted before userspace loads modules.
+- [x] Split out **K1** (`gta4xlveu-k1-platform`) and **K2** (`gta4xlveu-k2-gpu`),
+  pushed to the fork. K1 needs author/owner `Signed-off-by` and a whitespace
+  fix; K2 passes sign-off/checkpatch policy.
+- [ ] Split the remaining topics K3-K8 into branches and open upstream PRs.
+  `tools/kernel-pr-check` still reports the expected missing human
+  `Signed-off-by` on commits from the port that the owner/contributors must sign.
+- [x] Make `SND_SOC_SM8250` built in: disable `SND_SOC_QDSP6_USB` so
+  `SND_SOC_QCOM_OFFLOAD_UTILS` stays off; config now reads `=y` (final rebuild
+  pending confirmation).
 - [ ] Install the built device package on the tablet and run `tools/phone-smoke`
   (read-only) to verify the package on hardware.
 - [ ] Complete the three safety prerequisites below before any M7 work.
