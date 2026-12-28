@@ -13,7 +13,7 @@ Last updated: 2026-12-28.
 | Where | Branch | Purpose |
 | --- | --- | --- |
 | `hashmap0x01/omamobile` (fork of `omamobile/omamobile`) | `gta4xlveu-device-package` | Device package, device docs, `device/gta4xlveu/kernel.config` |
-| `hashmap0x01/linux-omamobile` (fork of `omamobile/linux-omamobile`) | `gta4xlveu-bringup` | Integration branch: all board patches, port fixes, S Pen and camera DT nodes. Contains one aggregated fix commit; split it per topic before opening upstream PRs. |
+| `hashmap0x01/linux-omamobile` (fork of `omamobile/linux-omamobile`) | `gta4xlveu-bringup` | Integration branch: all board patches, port fixes, S Pen and camera DT nodes, GC5035 and CAMNOC reset. Contains one aggregated fix commit; split it per topic before opening upstream PRs. |
 
 ```sh
 cd omamobile
@@ -40,7 +40,7 @@ On the laptop the kernel worktree is `linux-omamobile` checked out at
 | M2 root on `userdata` | done with tablet's own guard | shared guard not ported |
 | M3 display, GPU, touch, shell | done on out-of-tree kernel | re-check on the in-tree kernel |
 | M4 Wi-Fi, Bluetooth, speakers, mic, S Pen, front camera | done on out-of-tree kernel | S Pen and front camera move into the board DTS (this change) |
-| M5 board DTS and drivers in `linux-omamobile` | **in progress, build running** | 25 board patches + 16 fixes + S Pen/camera DT on `gta4xlveu-bringup`; no upstream PR yet |
+| M5 board DTS and drivers in `linux-omamobile` | **builds and pushed, PR split pending** | 30 commits on `gta4xlveu-bringup` (25 board patches, 16 fixes, 4 S Pen/camera commits); kernel 7.3.0-rc6-omamobile-push1-gdc2ad16b5 built cleanly; no upstream PR yet |
 | M6 `omamobile-device-gta4xlveu` package | built, pushed on branch | `0.2.11-1` built and signed locally; not proposed upstream until M5 lands |
 | M7 §3.1 entry, shared guard, install path | **blocked** | see below |
 | M8 charging, suspend, headset, rear camera, sensors | not started | see below |
@@ -71,11 +71,11 @@ only where the author/owner signs off. Run `tools/kernel-pr-check --build`.
 | K1 | SC7180/SM7125 platform plumbing | `pd-mapper` CDSP domain + SM7125, `tzmem` SM7125 disable, `qcom-wled` irq fix, `qcom-spmi-adc5` thermistor channel, `hci_qca` memdump/keep-awake fix, `gpi` DMA fix, `qrtr` HELLO ordering | pushed, needs split | none |
 | K2 | A618 GPU | speedbin `0x9f`, ZAP firmware name, `hwcg`, `sc7180` GPU speed bin | pushed, needs split | none |
 | K3 | Display | BOE TV104WUM + DCS backlight in `panel-himax-hx83102`, `isl98608` regulator, panel reset/supply deletion and MDSS core reset for gta4xlve | pushed, needs split | K1 where the panel depends on DT nodes |
-| K4 | Touch + S Pen | himax SPI transport / `hx83102e`, Samsung 80-byte report fix, Wacom W9021 support, touch and S Pen DT nodes | pushed, S Pen DT node added locally, build running | K3 |
+| K4 | Touch + S Pen | himax SPI transport / `hx83102e`, Samsung 80-byte report fix, Wacom W9021 support, touch and S Pen DT nodes | pushed on integration branch, needs split | K3 |
 | K5 | Audio | `sc7180` CDSP/GPI/sound nodes, `sm8250` MI2S clock/frame-layout fix, `tas2562` shutdown GPIO deferral, WCD938X | pushed, needs split | K1 |
-| K6 | Front camera | CAMSS SC7180/SM7125, `camcc-sc7180` CAMNOC reset, `gc5035` sensor driver + binding, camera DT node | pushed, local additions building | K1, K3 |
+| K6 | Front camera | CAMSS SC7180/SM7125, `camcc-sc7180` CAMNOC reset, `gc5035` sensor driver + bindings, camera DT node | pushed on integration branch, needs split | K1, K3 |
 | K7 | Battery and charger telemetry | SM5714 fuel gauge/charger driver, read-only diagnostic profile, ADC thermistor temperature, units/capacity fix | pushed, **charging policy not included** | K1 |
-| K8 | SM7125 Samsung board DTS | `sm7125-samsung-common.dtsi`, `gta4xlve.dts`, a52q/a72q DTS (split if reviewers prefer), USB2 LPM tuning | pushed, needs split | K2-K7 |
+| K8 | SM7125 Samsung board DTS | `sm7125-samsung-common.dtsi`, `gta4xlve.dts`, a52q/a72q DTS (split if reviewers prefer), USB2 LPM tuning | pushed on integration branch, needs split | K2-K7 |
 
 No upstream PR is open yet. The fork branches are public for early review and
 for picking up the work elsewhere.
@@ -84,16 +84,22 @@ for picking up the work elsewhere.
 
 ### Next (do in this order)
 
-- [ ] Finish the incremental kernel build with the S Pen and camera DT nodes;
-  confirm `sm7125-samsung-gta4xlve.dtb` validates with `dtbs_check`/`dt-validate`
-  and `CONFIG_VIDEO_GC5035`, `CONFIG_I2C_QCOM_CCI`, `CONFIG_VIDEO_QCOM_CAMSS` are
-  enabled.
-- [ ] Commit the S Pen/camera additions to `linux-omamobile` on
-  `gta4xlveu-bringup` and push.
-- [ ] Commit this tracker and the plan status (and updated `kernel.config`) to
-  `gta4xlveu-device-package` and push.
+- [x] Finish the kernel build with the S Pen and camera DT nodes;
+  `sm7125-samsung-gta4xlve.dtb` rebuilt cleanly and `CONFIG_VIDEO_GC5035`,
+  `CONFIG_I2C_QCOM_CCI`, `CONFIG_VIDEO_QCOM_CAMSS`, `CONFIG_DRM_PANEL_HIMAX_HX83102`
+  and `CONFIG_SND_SOC_WCD938X` are built in.
+- [ ] Run `dtbs_check`/`dt-validate` for `sm7125-samsung-gta4xlve.dtb` (the
+  container has no `dt-schema`; install it or run on a host with it). The new
+  `galaxycore,gc5035` and `qcom,sc7180-camss` bindings have not been validated.
+- [x] Commit the S Pen/camera/binding/CAMNOC additions to `linux-omamobile` on
+  `gta4xlveu-bringup` and push (`dc2ad16b5`, 30 commits total).
+- [x] Commit this tracker and the plan status to `gta4xlveu-device-package` and push.
 - [ ] Split the kernel branch into K1-K8 topic branches; start upstream PRs with
-  the independent cleanups (K1, K2) first.
+  the independent cleanups (K1, K2) first. `tools/kernel-pr-check` will report the
+  expected missing human `Signed-off-by` on the aggregated fix commit until the
+  owner signs each topic commit.
+- [ ] Make `SND_SOC_SM8250` built in (it is still `m`; check which dependency is
+  still a module) if sound is wanted before userspace loads modules.
 - [ ] Install the built device package on the tablet and run `tools/phone-smoke`
   (read-only) to verify the package on hardware.
 - [ ] Complete the three safety prerequisites below before any M7 work.
