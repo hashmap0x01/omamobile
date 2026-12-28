@@ -12,9 +12,10 @@ working recovery.
 - The daily-driver tablet is stock Samsung Android 14 with a **locked**
   bootloader; nothing here has been run on it.
 - The earlier bring-up installed Omamobile on `userdata` and wrote `boot` and
-  `dtbo` by Heimdall, but stock Android was not on the tablet and the backup is
-  incomplete (missing `sdc1`, `sdc2`, `sdd3`, `sde36`); the `boot` in that copy
-  is an experiment, not stock. See `NOTES.md`.
+  `dtbo` by Heimdall, but stock Android was not on the tablet and the first
+  partition copy missed `sdc1`, `sdc2`, `sdd3`, `sde36`; the `boot` in that copy
+  is an experiment, not stock. Check `NOTES.md` for the current backup and
+  firmware status before relying on any copy.
 - `device.conf` is `BOOT_METHOD=ram-only`, so every project tool refuses to
   write, build or install for this board until a `CONTRIBUTING.md` §3.1 entry is
   agreed.

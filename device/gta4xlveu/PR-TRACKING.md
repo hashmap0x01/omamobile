@@ -41,7 +41,7 @@ On the laptop the kernel worktree is `linux-omamobile` checked out at
 | M3 display, GPU, touch, shell | done on out-of-tree kernel | re-check on the in-tree kernel (needs test device) |
 | M4 Wi-Fi, Bluetooth, speakers, mic, S Pen, front camera | done on out-of-tree kernel | S Pen and front camera DT nodes are now in the DTS; hardware re-check needs test device |
 | M5 board DTS and drivers in `linux-omamobile` | **split into topic branches, pushed** | All K1-K8 branches pushed to `hashmap0x01/linux-omamobile`; integration `gta4xlveu-bringup` builds cleanly. No upstream PR open yet: human sign-offs and per-branch builds pending |
-| M6 `omamobile-device-gta4xlveu` package | built, pushed on branch | `0.2.11-1` built and signed locally; not proposed upstream until M5 lands |
+| M6 `omamobile-device-gta4xlveu` package | **PR open** | Branch rebased on `upstream/main` (`8b1a7e0a`); package `0.2.11-1` built and signed locally; PR [#1720](https://github.com/omamobile/omamobile/pull/1720) open |
 | M7 §3.1 entry, shared guard, install path | **blocked** | see below |
 | M8 charging, suspend, headset, rear camera, sensors | not started | see below |
 
@@ -160,9 +160,13 @@ named commit subject, or to push that sign-off to the branch.
 - [x] Request review on the two complete PRs: comments posted on
   [#500](https://github.com/omamobile/linux-omamobile/pull/500) and
   [#501](https://github.com/omamobile/linux-omamobile/pull/501).
-- [ ] After the kernel PRs are merged upstream, open the main-repo PR from
-  `hashmap0x01:gta4xlveu-device-package` to `omamobile/omamobile:main`
-  (title/body notes below).
+- [x] Open the main-repo PR:
+  [#1720](https://github.com/omamobile/omamobile/pull/1720)
+  (`hashmap0x01:gta4xlveu-device-package` → `main`).
+- [ ] Rebase the main-repo PR onto `upstream/main` again after
+  [#1725](https://github.com/omamobile/omamobile/pull/1725) lands (it updates
+  the same `NOTES.md`/`PORT-PLAN.md` status lines) and reconcile instead of
+  duplicating them.
 - [ ] Obtain the human `Signed-off-by` lines on K1, K4-K8 (and the owner's
   sign-off where the original authors cannot provide it); see the sign-off
   table above. Then open their PRs in dependency order: K1, K4/K6, K5, K7,
@@ -217,20 +221,27 @@ named commit subject, or to push that sign-off to the branch.
   `steady`, `persistent`, `devinfo`, `vbmeta*`, or LUNs `sdb`-`sdf`.
 - Flashing or writing to the tablet in automated tooling.
 
-### Main-repo PR (`omamobile/omamobile`) — open after the kernel PRs merge
+### Main-repo PR (`omamobile/omamobile`)
 
-- Head: `hashmap0x01:gta4xlveu-device-package`; base: `main`.
-- Title: `gta4xlveu: add the SM-P613 device package, kernel config and port tracking`.
+- **Open PR:** [#1720](https://github.com/omamobile/omamobile/pull/1720),
+  `hashmap0x01:gta4xlveu-device-package` → `main`.
+- Branch rebased onto `upstream/main` (`076dd8cf`) at `8b1a7e0a` on 2026-12-28;
+  mergeable, package tests and `tools/pr-check upstream/main HEAD` pass.
+- Title: `omamobile-device-gta4xlveu: add the SM-P613 device package`.
 - Contents: `packages/omamobile-device-gta4xlveu` (0.2.11-1), `device/gta4xlveu/`
   (`device.conf`, `kernel.config`, `NOTES.md`, `PORT-PLAN.md`,
   `PR-TRACKING.md`, `CHARGING-PLAN.md`, `SUSPEND-PLAN.md`,
   `REINSTALL-RUNBOOK.md`), `docs/DEVICES.md` row.
-- Body: the package is settings-only (no firmware/keys), board DTS/drivers are
-  in the `linux-omamobile` gta4xlveu topic PRs, single-slot `ram-only` until a
-  §3.1 entry and shared guard land, offline package tests and `tools/pr-check`
-  pass, hardware validation waits for a test device.
+- The package is settings-only (no firmware/keys); board DTS/drivers are in the
+  `linux-omamobile` gta4xlveu topic PRs; single-slot `ram-only` until a §3.1
+  entry and shared guard land; hardware validation waits for a test device.
 - Keep `BOOT_METHOD=ram-only` and `BOOT_IMAGES=""` until the §3.1 entry is
   agreed; do not include the kernel source in this repo.
+- **Overlap to watch:** open PR
+  [#1725](https://github.com/omamobile/omamobile/pull/1725) by `sivanalluri1`
+  updates `device/gta4xlveu/NOTES.md` and `PORT-PLAN.md` with the completed
+  backup and re-downloaded stock firmware. It is not merged yet; after it lands,
+  rebase and reconcile the status lines instead of duplicating its changes.
 
 ## How to pick this up from another machine
 
