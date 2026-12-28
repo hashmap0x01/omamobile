@@ -45,6 +45,16 @@ On the laptop the kernel worktree is `linux-omamobile` checked out at
 | M7 §3.1 entry, shared guard, install path | **blocked** | see below |
 | M8 charging, suspend, headset, rear camera, sensors | not started | see below |
 
+## Hardware use policy (2026-12-28)
+
+The owner's daily-driver tablet stays on stock Samsung Android (bootloader
+locked). It is not to be unlocked or flashed until **all** of these exist and
+are tested on a separate test device: a managed charging policy
+([CHARGING-PLAN.md](CHARGING-PLAN.md)), suspend/wake ([SUSPEND-PLAN.md](SUSPEND-PLAN.md))
+and a rehearsed install/rollback path ([REINSTALL-RUNBOOK.md](REINSTALL-RUNBOOK.md),
+§3.1 entry and shared guard). No hardware test may run on the daily driver
+before then.
+
 ## Pull requests to open
 
 Status values: **drafted** (local commit exists), **pushed** (on the fork
@@ -178,10 +188,15 @@ named commit subject, or to push that sign-off to the branch.
 
 ### Not started / do not claim yet
 
-- [ ] Managed charging. The SM5714 charger patch is telemetry-only and removes
-  inherited charge-control writes; it does **not** provide current, thermal,
-  voltage, termination or watchdog policy. The tablet stays "attended charging
-  only" until a real charging driver/policy is written and tested.
+- [ ] **Charging policy:** needs register-source verification and attended
+  hardware tests before any write path is added; see
+  [CHARGING-PLAN.md](CHARGING-PLAN.md). Do not enable charge-control writes
+  remotely or without a test device.
+- [ ] **Suspend:** needs an attended s2idle gate series on a test device; see
+  [SUSPEND-PLAN.md](SUSPEND-PLAN.md). The package keeps suspend off.
+- [ ] **Install/rollback:** complete the safety prerequisites below, write the
+  §3.1 entry with the maintainer, port the shared guard and rehearse the
+  restore on a test device; see [REINSTALL-RUNBOOK.md](REINSTALL-RUNBOOK.md).
 - [ ] Rear camera (Samsung S5K4HA).
 - [ ] Headset jack and headphone detection.
 - [ ] Suspend (currently disabled by the device package), sensors/rotation,

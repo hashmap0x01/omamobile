@@ -53,7 +53,7 @@ sequence still has to be confirmed step by step for the §3.1 entry.
 | M5 | Board device tree and fixes in linux-omamobile | In progress on `gta4xlveu-bringup` (25 board patches, 16 port fixes, S Pen and camera DT nodes being built); no upstream PR yet |
 | M6 | `omamobile-device-gta4xlveu` package | In the repository and built (`packages/omamobile-device-gta4xlveu` 0.2.11-1, added 2026-12-27); to be proposed after M5 |
 | M7 | §3.1 entry, shared guard, install path | Not started |
-| M8 | Charging policy, suspend, headset jack, rear camera, sensors | Not started or in progress; none works yet |
+| M8 | Charging policy, suspend, headset jack, rear camera, sensors | Not started or ready for hardware; none works yet. Plans: [CHARGING-PLAN.md](CHARGING-PLAN.md), [SUSPEND-PLAN.md](SUSPEND-PLAN.md); way back: [REINSTALL-RUNBOOK.md](REINSTALL-RUNBOOK.md). The daily-driver tablet stays stock Android until charging policy, suspend and rollback are ready |
 
 M5 is one topic per pull request: the board device tree without the pen and
 camera first, then the touch report, `tas2562`, `qrtr` and SM5714. Two other
