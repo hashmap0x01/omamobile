@@ -127,10 +127,9 @@ per-branch `--build` checks are pending.
 ## Sign-offs to collect
 
 `AGENTS.md` forbids an AI agent from adding `Signed-off-by`; each line must be
-added by the named human. Commits whose author is `Nikhil Suvarna
-<nikhil_suvarna@outlook.com>` need the owner's signature; the others need the
-listed author (or the author can confirm a sign-off line already present under
-another address). Run from a clean worktree of `linux-omamobile`:
+added by the named human. The owner's `Signed-off-by` lines were added and pushed on 2026-12-28
+(PR heads updated); the remaining entries need the listed external author (or
+the author can confirm a sign-off line already present under another address). Run from a clean worktree of `linux-omamobile`:
 
 ```sh
 # add the owner's sign-off to commits the owner authored (or as submitter)
@@ -143,14 +142,14 @@ git push --force-with-lease origin <branch>
 
 | Branch | Author missing a matching `Signed-off-by` | Commits |
 | --- | --- | --- |
-| `gta4xlveu-k1-platform` | Joel Selvaraj (qcom-wled), Vitalii Skorkin (pd-mapper: has sign-off under another address; align with author), Nikhil Suvarna (gpi, qrtr, wcn3990 binding) | 5 |
+| `gta4xlveu-k1-platform` | Joel Selvaraj (qcom-wled), Vitalii Skorkin (pd-mapper: has sign-off under another address; align with author) | 2 |
 | `gta4xlveu-k2-gpu` | none (all signed by authors) | 0 |
 | `gta4xlveu-k3-display` | none (all signed by authors) | 0 |
-| `gta4xlveu-k4-touch-spen` | Nikhil Suvarna (himax report fix, Wacom W9021) | 2 |
-| `gta4xlveu-k5-audio` | Viktor Zaritskyi (two SM8250 MI2S commits), Nikhil Suvarna (tas2562 deferral, sc7180 sound node names, lpass/CDSP bindings) | 5 |
-| `gta4xlveu-k6-camera` | Nikhil Suvarna (camcc reset, GC5035, camera bindings, CAMSS SC7180) | 4 |
-| `gta4xlveu-k7-battery-charger` | map220v (SM5714 driver), Nikhil Suvarna (charger read-only/gauge, adc5 thermistor) | 3 |
-| `gta4xlveu-k8-board-dts` | map220v (SM7125/a52q/a72q DTS), Viktor Zaritskyi (gta4xlve base DTS), Nikhil Suvarna (board bring-up state, S Pen + camera nodes) | 4 |
+| `gta4xlveu-k4-touch-spen` | none — complete | 0 |
+| `gta4xlveu-k5-audio` | Viktor Zaritskyi (two SM8250 MI2S commits) | 2 |
+| `gta4xlveu-k6-camera` | none — complete | 0 |
+| `gta4xlveu-k7-battery-charger` | map220v (SM5714 driver) | 1 |
+| `gta4xlveu-k8-board-dts` | map220v (SM7125/a52q/a72q DTS), Viktor Zaritskyi (gta4xlve base DTS) | 2 |
 
 Suggested message to send an author for a commit they wrote in the
 `gta4xlve-pmos` series (Viktor Zaritskyi, map220v, Joel Selvaraj, Vitalii
