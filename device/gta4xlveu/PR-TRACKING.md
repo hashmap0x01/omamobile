@@ -157,9 +157,12 @@ named commit subject, or to push that sign-off to the branch.
   `gta4xlveu-k7-battery-charger`, `gta4xlveu-k8-board-dts`.
 - [x] Fix the `qcom-wled` trailing whitespace on
   `gta4xlveu-k1-platform`; checkpatch and policy now pass on K1.
-- [x] Open upstream PRs for the branches that already pass sign-off checks:
-  K2 [#500](https://github.com/omamobile/linux-omamobile/pull/500) and
-  K3 [#501](https://github.com/omamobile/linux-omamobile/pull/501).
+- [x] Request review on the two complete PRs: comments posted on
+  [#500](https://github.com/omamobile/linux-omamobile/pull/500) and
+  [#501](https://github.com/omamobile/linux-omamobile/pull/501).
+- [ ] After the kernel PRs are merged upstream, open the main-repo PR from
+  `hashmap0x01:gta4xlveu-device-package` to `omamobile/omamobile:main`
+  (title/body notes below).
 - [ ] Obtain the human `Signed-off-by` lines on K1, K4-K8 (and the owner's
   sign-off where the original authors cannot provide it); see the sign-off
   table above. Then open their PRs in dependency order: K1, K4/K6, K5, K7,
@@ -213,6 +216,21 @@ named commit subject, or to push that sign-off to the branch.
 - Any change to `persist`, `efs`, `sec_efs`, `modemst*`, `fsg`, `fsc`, `param`,
   `steady`, `persistent`, `devinfo`, `vbmeta*`, or LUNs `sdb`-`sdf`.
 - Flashing or writing to the tablet in automated tooling.
+
+### Main-repo PR (`omamobile/omamobile`) — open after the kernel PRs merge
+
+- Head: `hashmap0x01:gta4xlveu-device-package`; base: `main`.
+- Title: `gta4xlveu: add the SM-P613 device package, kernel config and port tracking`.
+- Contents: `packages/omamobile-device-gta4xlveu` (0.2.11-1), `device/gta4xlveu/`
+  (`device.conf`, `kernel.config`, `NOTES.md`, `PORT-PLAN.md`,
+  `PR-TRACKING.md`, `CHARGING-PLAN.md`, `SUSPEND-PLAN.md`,
+  `REINSTALL-RUNBOOK.md`), `docs/DEVICES.md` row.
+- Body: the package is settings-only (no firmware/keys), board DTS/drivers are
+  in the `linux-omamobile` gta4xlveu topic PRs, single-slot `ram-only` until a
+  §3.1 entry and shared guard land, offline package tests and `tools/pr-check`
+  pass, hardware validation waits for a test device.
+- Keep `BOOT_METHOD=ram-only` and `BOOT_IMAGES=""` until the §3.1 entry is
+  agreed; do not include the kernel source in this repo.
 
 ## How to pick this up from another machine
 
