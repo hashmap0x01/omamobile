@@ -65,6 +65,15 @@ On the laptop the kernel worktree is `linux-omamobile` checked out at
   policy/checkpatch for every topic branch. Missing matching author/owner
   `Signed-off-by` lines remain on the open PRs listed above and are the only
   rule blockers left.
+- Coordination on [issue #1624](https://github.com/omamobile/omamobile/issues/1624):
+  `sivanalluri1` (original gta4xlveu bring-up author) reported the completed
+  backup/firmware in #1725 and flagged our #1720/#500-#507 PRs to the
+  maintainer; the maintainer's earlier review said the destination of the
+  SM7125 kernel work is not decided yet. Replied on the issue (comment
+  8173572709) to coordinate, credit their `omarchy-mobile` work, and ask
+  `@derekross` where SM7125 kernel work should live; no further PRs will be
+  opened until the maintainer steers. PR bodies #500-#507 and #1720 now carry
+  the credit line. `sivanalluri1` is asking the missing authors for sign-offs.
 
 ## Hardware use policy (2026-12-28)
 
