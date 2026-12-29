@@ -276,6 +276,17 @@ guard
 disk_checks oriole
 pass "oriole's packed list: boot_b, vendor_boot_b, dtbo_b and userdata writable"
 
+# --- Single-slot device: UFS_RW=userdata only, no slot suffix (gta4xlveu) ---
+fake_disks none
+printf 'userdata\n' > "$B/etc/omamobile-ufs-rw"
+guard
+[[ $(writable) == userdata ]] || fail "single-slot userdata-only: only userdata writable (got: $(writable))"
+grep -q 'no slot suffix' "$B/dev/kmsg" || { cat "$B/dev/kmsg"; fail "single-slot userdata-only: no-slot suffix is logged"; }
+grep -q 'allowlist: userdata' "$B/dev/kmsg" || fail "single-slot userdata-only: the allowlist is logged"
+disk_checks "single-slot userdata-only"
+[[ -z $(unguarded) ]] || fail "single-slot userdata-only: nothing outside userdata is writable (got: $(unguarded))"
+pass "single-slot userdata-only: userdata writable, every boot partition read-only"
+
 closed() { # what, expected kmsg text; the file is set up by the caller
   guard
   [[ -z $(writable) ]] || fail "$1: every partition read-only (writable: $(writable))"

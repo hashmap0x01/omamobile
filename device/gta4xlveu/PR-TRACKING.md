@@ -45,6 +45,25 @@ On the laptop the kernel worktree is `linux-omamobile` checked out at
 | M7 §3.1 entry, shared guard, install path | **blocked** | see below |
 | M8 charging, suspend, headset, rear camera, sensors | not started | see below |
 
+## Test builds available for hardware owners
+
+- **Test artifact (2026-12-29):** fork pre-release
+  [gta4xlveu-test-2026.12.29](https://github.com/hashmap0x01/linux-omamobile/releases/tag/gta4xlveu-test-2026.12.29)
+  (`Image.gz`, board DTB, modules, configs, `SHA256SUMS`, `BUILD-INFO.txt`);
+  source commit `592ebb44a410`, release
+  `7.3.0-rc6-omamobile-push1-g592ebb44a410`. Test-only, not upstream, no
+  firmware/template/ramdisk shipped.
+- **Runbook:** [TESTING.md](TESTING.md) — verification, module install,
+  boot-image repack with the tester's own template, test matrix, stop
+  conditions, rollback and reporting. Maintainer permission for test boots is
+  still required before the boot write.
+- **Offline guard prep:** `tests/storage-guard` now covers the single-slot
+  `UFS_RW=userdata` case (no slot suffix: only `userdata` writable, `/dev/sda`
+  removed, boot partitions read-only).
+- **M7 draft:** [M7-ENTRY-DRAFT.md](M7-ENTRY-DRAFT.md) has the proposed §3.1
+  entry, shared-guard `userdata`-only position, no-USB-host initramfs policy
+  and open questions for the maintainer.
+
 ## Cross-check (2026-12-28)
 
 - Main-repo branch rebased onto `upstream/main` (`076dd8cf`), package suites
@@ -189,6 +208,16 @@ named commit subject, or to push that sign-off to the branch.
 - [x] Request review on the two complete PRs: comments posted on
   [#500](https://github.com/omamobile/linux-omamobile/pull/500) and
   [#501](https://github.com/omamobile/linux-omamobile/pull/501).
+- [x] Build and publish a test-only artifact for hardware owners:
+  [gta4xlveu-test-2026.12.29](https://github.com/hashmap0x01/linux-omamobile/releases/tag/gta4xlveu-test-2026.12.29),
+  with [TESTING.md](TESTING.md) and `SHA256SUMS`.
+- [x] Add the single-slot `userdata`-only storage-guard case to
+  `tests/storage-guard`; it passes.
+- [x] Draft the proposed §3.1 entry and no-USB-host policy in
+  [M7-ENTRY-DRAFT.md](M7-ENTRY-DRAFT.md) (not added to CONTRIBUTING.md).
+- [ ] Share the artifact/runbook with `sivanalluri1` (via #1624/PR comments)
+  once they confirm they can test; hardware writes still wait for the
+  maintainer's go-ahead.
 - [x] Open the main-repo PR:
   [#1720](https://github.com/omamobile/omamobile/pull/1720)
   (`hashmap0x01:gta4xlveu-device-package` → `main`).
