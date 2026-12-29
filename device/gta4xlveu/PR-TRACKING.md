@@ -127,7 +127,7 @@ only where the author/owner signs off. Run `tools/kernel-pr-check --build`.
 
 | ID | Topic | Rough contents | Status | Depends on |
 | --- | --- | --- | --- | --- |
-| K1 | SC7180/SM7125 platform plumbing | `pd-mapper` CDSP domain + SM7125, `tzmem` SM7125 disable, `qcom-wled` irq fix, `hci_qca` memdump/keep-awake fix + `swctrl-gpios` binding, `gpi` DMA fix, `qrtr` HELLO ordering | pushed as `gta4xlveu-k1-platform` (8 commits); **PR [#505](https://github.com/omamobile/linux-omamobile/pull/505) open** | none. Checkpatch and policy pass; 5 commits still need matching author/owner `Signed-off-by` |
+| K1 | SC7180/SM7125 platform plumbing | `pd-mapper` CDSP domain + SM7125, `tzmem` SM7125 disable, backlight `qcom-wled` OVP IRQ fix (upstream Linux 7.4 backport `b32a8c32fea3`), `hci_qca` memdump/keep-awake fix + `swctrl-gpios` binding, `gpi` DMA fix, `qrtr` HELLO ordering | pushed as `gta4xlveu-k1-platform` (8 commits, head `c3914857f`); **PR [#505](https://github.com/omamobile/linux-omamobile/pull/505) open** | none. Checkpatch and policy pass; only the pd-mapper SM7125 commit still needs Vitalii Skorkin's sign-off email aligned |
 | K2 | A618 GPU | speedbin `0x9f`, ZAP firmware name, `hwcg`, `sc7180` GPU speed bin | pushed as `gta4xlveu-k2-gpu` (4 commits); **PR [#500](https://github.com/omamobile/linux-omamobile/pull/500) open** | none. All commits signed by their authors; checkpatch/policy pass; `--build` check pending |
 | K3 | Display | BOE TV104WUM + DCS backlight in `panel-himax-hx83102`, `isl98608` regulator (board DT changes are in K8) | pushed as `gta4xlveu-k3-display` (2 commits); **PR [#501](https://github.com/omamobile/linux-omamobile/pull/501) open** | none. All commits signed by their authors; checkpatch/policy pass |
 | K4 | Touch + S Pen | himax SPI transport / `hx83102e`, Samsung 80-byte report fix + binding, Wacom W9021 support + binding (board DT in K8) | pushed as `gta4xlveu-k4-touch-spen` (3 commits); **PR [#506](https://github.com/omamobile/linux-omamobile/pull/506) open** | K3. Checkpatch/policy pass; 2 commits still need matching author/owner `Signed-off-by` |
@@ -170,7 +170,7 @@ git push --force-with-lease origin <branch>
 
 | Branch | Author missing a matching `Signed-off-by` | Commits |
 | --- | --- | --- |
-| `gta4xlveu-k1-platform` | Joel Selvaraj (qcom-wled), Vitalii Skorkin (pd-mapper: has sign-off under another address; align with author) | 2 |
+| `gta4xlveu-k1-platform` | Vitalii Skorkin (pd-mapper: has sign-off under another address; align with author) | 1 |
 | `gta4xlveu-k2-gpu` | none (all signed by authors) | 0 |
 | `gta4xlveu-k3-display` | none (all signed by authors) | 0 |
 | `gta4xlveu-k4-touch-spen` | none — complete | 0 |
