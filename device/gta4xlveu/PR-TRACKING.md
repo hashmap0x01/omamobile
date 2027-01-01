@@ -127,14 +127,14 @@ only where the author/owner signs off. Run `tools/kernel-pr-check --build`.
 
 | ID | Topic | Rough contents | Status | Depends on |
 | --- | --- | --- | --- | --- |
-| K1 | SC7180/SM7125 platform plumbing | `pd-mapper` CDSP domain + SM7125, `tzmem` SM7125 disable, backlight `qcom-wled` OVP IRQ fix (upstream Linux 7.4 backport `b32a8c32fea3`), `hci_qca` memdump/keep-awake fix + `swctrl-gpios` binding, `gpi` DMA fix, `qrtr` HELLO ordering | pushed as `gta4xlveu-k1-platform` (8 commits, head `c3914857f`); **PR [#505](https://github.com/omamobile/linux-omamobile/pull/505) open** | none. Checkpatch and policy pass; only the pd-mapper SM7125 commit still needs Vitalii Skorkin's sign-off email aligned |
-| K2 | A618 GPU | speedbin `0x9f`, ZAP firmware name, `hwcg`, `sc7180` GPU speed bin | pushed as `gta4xlveu-k2-gpu` (4 commits); **PR [#500](https://github.com/omamobile/linux-omamobile/pull/500) open** | none. All commits signed by their authors; checkpatch/policy pass; `--build` check pending |
-| K3 | Display | BOE TV104WUM + DCS backlight in `panel-himax-hx83102`, `isl98608` regulator (board DT changes are in K8) | pushed as `gta4xlveu-k3-display` (2 commits); **PR [#501](https://github.com/omamobile/linux-omamobile/pull/501) open** | none. All commits signed by their authors; checkpatch/policy pass |
-| K4 | Touch + S Pen | himax SPI transport / `hx83102e`, Samsung 80-byte report fix + binding, Wacom W9021 support + binding (board DT in K8) | pushed as `gta4xlveu-k4-touch-spen` (3 commits); **PR [#506](https://github.com/omamobile/linux-omamobile/pull/506) open** | K3. Checkpatch/policy pass; 2 commits still need matching author/owner `Signed-off-by` |
-| K5 | Audio | `sc7180` CDSP/GPI/ADSP/sound nodes, `sm8250` MI2S clock/frame-layout fixes, `tas2562` shutdown GPIO deferral + binding, SC7180 LPASS pinctrl/CDSP PAS bindings | pushed as `gta4xlveu-k5-audio` (9 commits); **PR [#504](https://github.com/omamobile/linux-omamobile/pull/504) open** | K1. Checkpatch/policy pass; 5 commits still need matching author/owner `Signed-off-by` |
-| K6 | Front camera | CAMSS SC7180/SM7125, `camcc-sc7180` CAMNOC reset, `gc5035` sensor driver + bindings, camera DT in K8 | pushed as `gta4xlveu-k6-camera` (4 commits); **PR [#503](https://github.com/omamobile/linux-omamobile/pull/503) open** | K1, K3. Bindings validated with `dt-validate`; checkpatch/policy pass; **all 4 commits need author `Signed-off-by`** |
-| K7 | Battery and charger telemetry | SM5714 fuel gauge/charger driver, read-only diagnostic profile, ADC thermistor channel + binding, units/capacity fix (board battery DT in K8) | pushed as `gta4xlveu-k7-battery-charger` (4 commits); **PR [#502](https://github.com/omamobile/linux-omamobile/pull/502) open** | K1. **Charging policy not included**; 3 commits still need matching author/owner `Signed-off-by` |
-| K8 | SM7125 Samsung board DTS | `sm7125-samsung-common.dtsi`, `gta4xlve.dts` (incl. S Pen, camera, battery, panel/USB tweaks), a52q/a72q DTS, qcom board binding | pushed as `gta4xlveu-k8-board-dts` (7 commits); **PR [#507](https://github.com/omamobile/linux-omamobile/pull/507) open** | K1-K7, merge last. The SC7180 `sc7180.dtsi` hunks stay in K2/K5 so this branch merges cleanly after them; 4 commits still need matching author/owner `Signed-off-by` |
+| K1 | SC7180/SM7125 platform plumbing | `pd-mapper` CDSP domain + SM7125, `tzmem` SM7125 disable, backlight `qcom-wled` OVP IRQ fix (upstream Linux 7.4 backport `b32a8c32fea3`), `hci_qca` memdump/keep-awake fix + `swctrl-gpios` binding, `gpi` DMA fix, `qrtr` HELLO ordering | pushed as `gta4xlveu-k1-platform` (8 commits, head `84ccc2622`); **PR [#505](https://github.com/omamobile/linux-omamobile/pull/505) open** | none. Checkpatch and policy pass; only the pd-mapper SM7125 commit still needs Vitalii Skorkin's sign-off email aligned |
+| K2 | A618 GPU | speedbin `0x9f`, ZAP firmware name, `hwcg`, `sc7180` GPU speed bin | pushed as `gta4xlveu-k2-gpu` (4 commits, head `be2dd60d7`); **PR [#500](https://github.com/omamobile/linux-omamobile/pull/500) open** | none. All commits signed by their authors; checkpatch/policy pass; `--build` check pending |
+| K3 | Display | BOE TV104WUM + DCS backlight in `panel-himax-hx83102`, `isl98608` regulator (board DT changes are in K8) | pushed as `gta4xlveu-k3-display` (2 commits, head `8171107c3`); **PR [#501](https://github.com/omamobile/linux-omamobile/pull/501) open** | none. All commits signed by their authors; checkpatch/policy pass |
+| K4 | Touch + S Pen | himax SPI transport / `hx83102e`, Samsung 80-byte report fix + binding, Wacom W9021 support + binding (board DT in K8) | pushed as `gta4xlveu-k4-touch-spen` (3 commits, head `b760fecb8`); **PR [#506](https://github.com/omamobile/linux-omamobile/pull/506) open** | K3. Checkpatch/policy pass; all commits signed |
+| K5 | Audio | `sc7180` CDSP/GPI/ADSP/sound nodes, `sm8250` MI2S clock/frame-layout fixes, `tas2562` shutdown GPIO deferral + binding, SC7180 LPASS pinctrl/CDSP PAS bindings | pushed as `gta4xlveu-k5-audio` (9 commits, head `f8d58150c`); **PR [#504](https://github.com/omamobile/linux-omamobile/pull/504) open** | K1. Checkpatch/policy pass; 2 commits still need Viktor Zaritskyi's sign-off |
+| K6 | Front camera | CAMSS SC7180/SM7125, `camcc-sc7180` CAMNOC reset, `gc5035` sensor driver + bindings, camera DT in K8 | pushed as `gta4xlveu-k6-camera` (4 commits, head `c10f03bc4`); **PR [#503](https://github.com/omamobile/linux-omamobile/pull/503) open** | K1, K3. Bindings validated with `dt-validate`; checkpatch/policy pass; all 4 commits signed |
+| K7 | Battery and charger telemetry | SM5714 fuel gauge/charger driver, read-only diagnostic profile, ADC thermistor channel + binding, units/capacity fix (board battery DT in K8) | pushed as `gta4xlveu-k7-battery-charger` (4 commits, head `b6ffad62c`); **PR [#502](https://github.com/omamobile/linux-omamobile/pull/502) open** | K1. **Charging policy not included**; 1 commit still needs map220v's sign-off |
+| K8 | SM7125 Samsung board DTS | `sm7125-samsung-common.dtsi`, `gta4xlve.dts` (incl. S Pen, camera, battery, panel/USB tweaks), a52q/a72q DTS, qcom board binding | pushed as `gta4xlveu-k8-board-dts` (7 commits, head `f1ea4ef1e`); **PR [#507](https://github.com/omamobile/linux-omamobile/pull/507) open** | K1-K7, merge last. The SC7180 `sc7180.dtsi` hunks stay in K2/K5 so this branch merges cleanly after them; 2 commits still need matching author sign-offs |
 
 All eight PRs are open and mergeable as of 2026-12-28:
 K1 [#505](https://github.com/omamobile/linux-omamobile/pull/505),
@@ -146,11 +146,13 @@ K6 [#503](https://github.com/omamobile/linux-omamobile/pull/503),
 K7 [#502](https://github.com/omamobile/linux-omamobile/pull/502),
 K8 [#507](https://github.com/omamobile/linux-omamobile/pull/507).
 **None is merged into `omamobile/linux-omamobile` yet** (upstream `omamobile`
-is still `7ac3b99b3`), and none has CI results or review comments yet.
-Missing sign-offs on the open PRs are listed in the table above and in the
-sign-off section below. A merge simulation of K1-K8 in order gives zero
-conflicts and a tree identical to the build-tested `gta4xlveu-bringup` tree;
-per-branch `--build` checks are pending.
+is now `0ae2eef90`; no gta4xlveu commits are in it yet), and none has CI
+results or review comments yet. All eight topic branches were rebased onto
+`0ae2eef90` on 2027-01-01 and force-pushed; the merge simulation is still
+conflict-free and produces a tree identical to the build-tested
+`gta4xlveu-bringup` tree. Missing sign-offs on the open PRs are listed in the
+table above and in the sign-off section below; per-branch `--build` checks are
+pending.
 
 ## Sign-offs to collect
 
