@@ -72,3 +72,27 @@ stock slot A to fall back to. The shared initramfs must therefore:
    single-slot tablet (retry count, rescue shell, or something else)?
 5. May the unlocked test tablet be used for attended test boots / initramfs
    tests before the entry is merged, or must everything wait for the entry?
+
+## M7 implementation checklist (code-ready vs maintainer decision)
+
+Code-ready now (offline, no writes enabled):
+- [x] `device/gta4xlveu/device.conf` declares `UFS_RW="userdata"` (ram-only).
+- [x] `bin/omamobile initramfs-config` packs userdata-only guard config for ram-only descriptors.
+- [x] `tests/storage-guard` covers real gta4xlveu descriptor + userdata-only/no-slot-suffix case.
+- [x] `tools/install-phone` and `tools/make-bundle` refuse ram-only with a §3.1 message.
+- [ ] Add a guarded single-slot install mode in `tools/install-phone` only after §3.1 is agreed: writable names limited to `boot` (and `dtbo` only if named), serial+codename confirmation, dry-run first, no `*_a/*_b` slot logic, no fastboot `--set-active`, full backup checksum gate.
+- [ ] Add `make-bundle`/manifest support for a single-slot image set only after §3.1 names the partitions.
+- [ ] Add shared initramfs no-USB-host/single-slot rescue behavior (no panic loop) behind an explicit descriptor flag.
+
+Maintainer decisions required before any write path:
+- [ ] Approve the §3.1 entry text (partitions, buttons, restore path).
+- [ ] Confirm Download Mode/Heimdall is the install route (fastboot product is empty; flash/boot untested).
+- [ ] Confirm `UFS_RW=userdata` only while running; no boot/dtbo self-writes.
+- [ ] Confirm the no-USB-host rescue behavior.
+- [ ] Confirm whether sivanalluri1's unlocked test tablet may be used for attended test boots before the entry is merged.
+
+Hardware validation (test device only, never the daily driver):
+- [ ] Rehearse stock restore from Download Mode/Heimdall.
+- [ ] Boot the test artifact with the old boot image kept for rollback.
+- [ ] Run TESTING.md matrix and record results.
+- [ ] Only after passing: charging policy and suspend gate work.
