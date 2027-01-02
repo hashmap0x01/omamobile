@@ -36,6 +36,9 @@ for method in ram-only uboot-ext4 unknown ''; do
     for dry in '' --dry-run; do
       if "$installer" --device probe $dry --work "$t/work" > "$t/log" 2>&1; then fail "installer accepts $method"; fi
       grep -q "unsupported BOOT_METHOD=$method;" "$t/log" || fail "installer fails for the wrong reason"
+      if [[ $method == ram-only ]]; then
+        grep -q 'CONTRIBUTING.md §3.1' "$t/log" || fail "ram-only installer should point at the §3.1 entry"
+      fi
     done
   done
   [[ ! -e $t/calls && ! -e $t/work ]] || fail "unsupported method accessed phone or prepared image"
